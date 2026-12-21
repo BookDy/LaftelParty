@@ -4,8 +4,20 @@
   "version": "1.5.0",
   "description": "친구들과 함께 라프텔 애니메이션을 실시간으로 감상하세요. 방 이름, 방 비밀번호 필요 없는 버전, 유튜브 및 넷플릭스 추가",
   "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
