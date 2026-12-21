@@ -34,7 +34,7 @@
             display: flex;
             justify-content: space-between;
             gap: 5px;
-            margin-top : 10px;
+            margin-top: 10px;
         }
 
         button {
@@ -60,9 +60,35 @@
             margin-top: 10px;
         }
 
+        /* [추가] 방장 전용: 시청자를 지금 영상으로 이동 */
+        #followBtn {
+            display: none;
+            background-color: #4a3bcf;
+            width: 100%;
+            margin-top: 4px;
+        }
+
         #URLCopyBtn {
             background-color: #816bff;
             margin-top: 10px;
+        }
+
+        /* [추가] 페이지 연결 끊김 안내 */
+        #page-warning {
+            display: none;
+            background: #fff0f0;
+            border: 1px solid #ff4d4d;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 12px;
+            color: #d93636;
+            text-align: center;
+        }
+
+        #reloadTabBtn {
+            background-color: #ff4d4d;
+            margin-top: 8px;
+            width: 100%;
         }
 
         #msg {
@@ -98,6 +124,14 @@
     <div class="container">
         <h2>Laftel Party</h2>
 
+
+        <!-- 현재 탭의 content.js 가 응답하지 않을 때만 보임 -->
+        <div id="page-warning">
+            <div>이 페이지와 연결이 끊어졌어요.<br>페이지를 새로고침해야 동기화가 동작해요.</div>
+            <button id="reloadTabBtn">페이지 새로고침</button>
+        </div>
+
+
         <div id="input-area">
             <div class="container">
                 <input type="text" id="serverURL" placeholder="서버 주소 (https://...)">
@@ -107,12 +141,12 @@
                     <button id="createBtn">방 만들기</button>
                     <!--<button id="joinBtn">참여하기</button> 방참가는 URL로 대체.-->
                 </div>
-        </div>
+            </div>
         </div>
 
-    <div id="status-area">
-        <div class="info-label">현재 상영물</div>
-        <div id="display-anime" class="info-value" style="color: #816bff;">-</div>
+        <div id="status-area">
+            <div class="info-label">현재 상영물</div>
+            <div id="display-anime" class="info-value" style="color: #816bff;">-</div>
 
                     <!--<div class="info-label">연결된 서버</div>-->
                     <div class="info-label">방 주소</div>
@@ -122,15 +156,18 @@
                     <!--<div id="display-room" class="info-value">-</div>-->
                     <div id="display-role" style="text-align:center; font-size:12px; color:#816bff; margin-bottom:10px;">접속 중...</div>
 
-                    <!--<button id="leaveBtn">접속 해제</button>-->
+                 <!--<button id="leaveBtn">접속 해제</button>-->
+                    <!--방장 전용 "시청자도 이 영상으로 이동" 버튼 -->
+                    <button id="followBtn">시청자도 이 영상으로 이동</button>
                     <div class="btn-group">
                         <button id="leaveBtn">접속 해제</button>
                         <button id="URLCopyBtn">주소 복사</button>
                     </div>
-                </div>
-
-            <div id="msg"></div>
         </div>
-        <script src="popup.js"></script>
-    </body>
+
+        <div id="msg"></div>
+    </div>
+    <script src="sites.js"></script>
+    <script src="popup.js"></script>
+</body>
     </html>
